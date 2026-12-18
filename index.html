@@ -9,13 +9,26 @@
   <style>
     :root {
       --bg-deep: #0b0f19;
+      --bg-body: radial-gradient(circle at 15% 15%, #172036 0%, #0b0f19 55%, #070a12 100%);
+      --bg-header: rgba(11, 15, 25, 0.85);
+      --bg-pill: rgba(30, 41, 59, 0.85);
       --bg-panel: #131a2a;
       --bg-card: #1a2338;
       --bg-card-hover: #212c46;
+      --bg-input: #0d1322;
+      --bg-soft: #0f1626;
+      --bg-btn: #25314d;
+      --bg-toast: rgba(19, 26, 42, 0.96);
+      --bg-qr-card: rgba(19, 26, 42, 0.97);
+      --bg-qr-header: rgba(30, 41, 59, 0.9);
+      --bg-footer: rgba(11, 15, 25, 0.65);
+      --bg-secret-card: linear-gradient(145deg, #17223b 0%, #0f172a 100%);
       --border-subtle: rgba(148, 163, 184, 0.16);
       --border-glow: rgba(56, 189, 248, 0.45);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
+      --text-clue: #e2e8f0;
+      --title-gradient: linear-gradient(90deg, #f8fafc 0%, #38bdf8 55%, #a78bfa 100%);
       --accent-cyan: #38bdf8;
       --accent-indigo: #818cf8;
       --accent-emerald: #34d399;
@@ -28,6 +41,37 @@
       --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
+    body.theme-light {
+      --bg-deep: #f1f5f9;
+      --bg-body: radial-gradient(circle at 15% 15%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%);
+      --bg-header: rgba(255, 255, 255, 0.9);
+      --bg-pill: rgba(241, 245, 249, 0.95);
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #eef2ff;
+      --bg-input: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --bg-btn: #e2e8f0;
+      --bg-toast: rgba(255, 255, 255, 0.98);
+      --bg-qr-card: rgba(255, 255, 255, 0.98);
+      --bg-qr-header: #f1f5f9;
+      --bg-footer: rgba(255, 255, 255, 0.85);
+      --bg-secret-card: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+      --border-subtle: rgba(15, 23, 42, 0.13);
+      --border-glow: rgba(2, 132, 199, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-clue: #1e293b;
+      --title-gradient: linear-gradient(90deg, #0f172a 0%, #0284c7 55%, #6366f1 100%);
+      --accent-cyan: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-violet: #9333ea;
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -36,17 +80,17 @@
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 15% 15%, #172036 0%, #0b0f19 55%, #070a12 100%);
+      background: var(--bg-body);
       color: var(--text-main);
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       line-height: 1.5;
       overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     body {
       display: flex;
       flex-direction: column;
-      padding-bottom: 32px;
     }
 
     /* 隱藏工具類別 */
@@ -59,7 +103,7 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(11, 15, 25, 0.85);
+      background: var(--bg-header);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 14px 24px;
@@ -99,7 +143,7 @@
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 55%, #a78bfa 100%);
+      background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -124,7 +168,7 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      background: rgba(30, 41, 59, 0.85);
+      background: var(--bg-pill);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
     }
@@ -203,7 +247,7 @@
       font-family: inherit;
       cursor: pointer;
       transition: all 0.18s ease;
-      background: #25314d;
+      background: var(--bg-btn);
       color: var(--text-main);
       text-decoration: none;
     }
@@ -282,7 +326,7 @@
       padding: 9px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
-      background: #0d1322;
+      background: var(--bg-input);
       color: var(--text-main);
       font-size: 0.92rem;
       font-family: inherit;
@@ -323,11 +367,11 @@
       gap: 10px;
       padding: 11px 16px;
       border-radius: var(--radius-md);
-      background: rgba(19, 26, 42, 0.96);
+      background: var(--bg-toast);
       border: 1px solid var(--border-glow);
       color: var(--text-main);
       font-size: 0.88rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       animation: slideInRight 0.22s ease;
     }
 
@@ -370,7 +414,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 8px 12px;
-      background: #0f1626;
+      background: var(--bg-soft);
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
       font-size: 0.88rem;
@@ -400,7 +444,7 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      background: #0f1626;
+      background: var(--bg-soft);
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
     }
@@ -439,12 +483,12 @@
     .player-card.speaking-now {
       border-color: var(--accent-amber);
       box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
-      background: #23283d;
+      background: var(--bg-card-hover);
     }
 
     .player-card.eliminated {
       opacity: 0.52;
-      background: #121725;
+      background: var(--bg-soft);
       border-style: dashed;
     }
 
@@ -520,12 +564,12 @@
     .badge-muted { background: rgba(148, 163, 184, 0.15); color: var(--text-muted); }
 
     .clue-bubble {
-      background: #0d1322;
+      background: var(--bg-input);
       border-left: 3px solid var(--accent-cyan);
       padding: 6px 9px;
       border-radius: 6px;
       font-size: 0.82rem;
-      color: #e2e8f0;
+      color: var(--text-clue);
       word-break: break-word;
     }
 
@@ -603,7 +647,7 @@
 
     /* 底牌翻卡區 */
     .secret-card-box {
-      background: linear-gradient(145deg, #17223b 0%, #0f172a 100%);
+      background: var(--bg-secret-card);
       border: 2px solid var(--border-glow);
       border-radius: var(--radius-lg);
       padding: 24px 18px;
@@ -721,11 +765,11 @@
       right: 22px;
       z-index: 1055;
       width: 276px;
-      background: rgba(19, 26, 42, 0.97);
+      background: var(--bg-qr-card);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border-glow);
       border-radius: var(--radius-lg);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       transition: width 0.2s ease;
     }
@@ -739,7 +783,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: rgba(30, 41, 59, 0.9);
+      background: var(--bg-qr-header);
       border-bottom: 1px solid var(--border-subtle);
       cursor: move;
       touch-action: none;
@@ -779,7 +823,7 @@
       justify-content: space-between;
       font-size: 0.8rem;
       color: var(--text-muted);
-      background: #0d1322;
+      background: var(--bg-input);
       padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
@@ -911,11 +955,57 @@
       padding: 20px 16px 14px;
       text-align: center;
       border-top: 1px solid var(--border-subtle);
-      background: rgba(11, 15, 25, 0.65);
+      background: var(--bg-footer);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Gemini AI 出題區塊樣式 */
+    .ai-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .guide-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .guide-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .fb-link {
@@ -1007,6 +1097,10 @@
         </div>
       </div>
       <div class="header-badges">
+        <button class="btn btn-outline btn-sm" id="btn-theme-toggle" title="切換明暗模式" style="border-radius: 999px; padding: 6px 12px;">
+          <i class="fa-solid fa-sun" id="theme-toggle-icon"></i>
+          <span id="theme-toggle-text">淺色模式</span>
+        </button>
         <div class="status-pill" id="header-conn-pill">
           <span class="status-dot" id="header-conn-dot"></span>
           <span id="header-conn-text">正在建立即時房間...</span>
@@ -1057,6 +1151,31 @@
             <div style="display: flex; gap: 8px;">
               <button class="btn btn-outline btn-sm" id="btn-swap-words" style="flex: 1;"><i class="fa-solid fa-right-left"></i> 互換詞彙</button>
               <button class="btn btn-outline btn-sm" id="btn-save-pair" style="flex: 1;"><i class="fa-solid fa-bookmark"></i> 存入題庫</button>
+            </div>
+
+            <!-- Gemini AI 智慧出題區 -->
+            <div class="ai-box">
+              <div class="ai-box-header">
+                <span><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini AI 智慧出題</span>
+                <button class="btn btn-outline btn-sm" id="btn-open-gemini-guide" style="padding: 3px 9px; font-size: 0.76rem;">
+                  <i class="fa-solid fa-circle-question"></i> 如何取得 Key
+                </button>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <input type="password" class="input-field" id="input-gemini-key" placeholder="貼上 Gemini API Key（僅存於本臺瀏覽器）" style="font-size: 0.82rem; padding: 7px 10px;" />
+                <button class="btn btn-outline btn-sm" id="btn-toggle-key-vis" title="顯示或隱藏金鑰"><i class="fa-solid fa-eye"></i></button>
+              </div>
+              <div class="two-col">
+                <input type="text" class="input-field" id="input-ai-topic" placeholder="主題（如：臺灣小吃，留空隨機）" maxlength="30" style="font-size: 0.82rem; padding: 7px 10px;" />
+                <select class="select-field" id="select-ai-count" style="font-size: 0.82rem; padding: 7px 10px;">
+                  <option value="3">產出 3 組</option>
+                  <option value="5" selected>產出 5 組</option>
+                  <option value="8">產出 8 組</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-ai-generate" style="width: 100%;">
+                <i class="fa-solid fa-sparkles"></i> AI 生成並加入題庫
+              </button>
             </div>
 
             <div class="two-col">
@@ -1251,6 +1370,51 @@
     </div>
   </div>
 
+  <!-- Gemini API Key 取得教學彈窗 -->
+  <div id="modal-gemini-guide" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="panel-title"><i class="fa-solid fa-key"></i> 如何免費取得 Gemini API Key</div>
+        <button class="btn btn-outline btn-sm" id="btn-close-gemini-guide"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-step">
+          <div class="guide-num">1</div>
+          <div>
+            <strong>前往 Google AI Studio</strong>
+            <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">
+              點擊下方按鈕開啟 Google AI Studio 金鑰管理頁面，並使用您的 Google 帳號登入。
+            </div>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top: 8px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟 Google AI Studio
+            </a>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">2</div>
+          <div>
+            <strong>建立新的 API Key</strong>
+            <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">
+              點擊頁面右上角或中央的「<strong>Create API key</strong>」按鈕，選擇任一專案（或直接建立新專案）即可免費產生。
+            </div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">3</div>
+          <div>
+            <strong>複製並貼回本網站</strong>
+            <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">
+              複製以 <code>AIza</code> 開頭的金鑰字串，貼上至「Gemini AI 智慧出題」輸入框即可使用！
+            </div>
+          </div>
+        </div>
+        <div style="padding: 10px 12px; border-radius: 8px; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); font-size: 0.82rem; color: var(--accent-emerald);">
+          <i class="fa-solid fa-shield-halved"></i> 安全提醒：您的金鑰僅暫存於本臺瀏覽器（<code>localStorage</code>），僅用於直接向 Google 生成題庫，不會上傳至任何第三方伺服器。
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 左下角吉祥物（可自由拖曳 + 懸停霓虹抖動） -->
   <div id="mascot-widget" title="我是吉祥物，可拖曳移動到任何地方">
     <img src="image/LiyuChillGuy.svg" alt="LiyuChillGuy 吉祥物" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
@@ -1266,6 +1430,37 @@
   </footer>
 
   <script type="module">
+    // =========================================================================
+    // 明暗模式切換（儲存於本臺 localStorage）
+    // =========================================================================
+    (function initThemeToggle() {
+      const THEME_KEY = 'spyshen_theme';
+      const btn = document.getElementById('btn-theme-toggle');
+      const icon = document.getElementById('theme-toggle-icon');
+      const text = document.getElementById('theme-toggle-text');
+
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('theme-light', isLight);
+        icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        text.textContent = isLight ? '深色模式' : '淺色模式';
+      }
+
+      let currentTheme = 'dark';
+      try {
+        currentTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      } catch {}
+      applyTheme(currentTheme);
+
+      btn.addEventListener('click', () => {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        applyTheme(currentTheme);
+        try {
+          localStorage.setItem(THEME_KEY, currentTheme);
+        } catch {}
+      });
+    })();
+
     // =========================================================================
     // 工具函式區（XSS 防護、提示氣泡、兩段式確認、亂數代碼）
     // =========================================================================
@@ -1517,7 +1712,7 @@
       // 通道管理（主控端同時開啟雙通道接收與廣播，確保不同網路環境的手機都能連上）
       let nostrMod = null;
       let mqttMod = null;
-      let channels = []; // { name, room, sendSync, sendAck, sendPong, sendCard, peers: Set }
+      let channels = []; // { name, room, syncAct, ackAct, pongAct, cardAct, peers: Set }
       const peerToParticipant = new Map(); // peerId -> participantId
 
       function saveHostStorage() {
@@ -1552,7 +1747,7 @@
         const payload = { version: stateVersion, state: getPublicState() };
         for (const ch of channels) {
           try {
-            ch.sendSync(payload);
+            ch.syncAct.send(payload).catch(() => {});
           } catch {
             // 忽略單次發送異常
           }
@@ -1564,7 +1759,7 @@
         const secret = secretAssignments[participantId];
         const player = gameState.players.find(p => p.id === participantId);
         if (!secret || !player) return;
-        ch.sendCard({
+        ch.cardAct.send({
           roundId: gameState.roundId,
           role: secret.role,
           word: secret.word,
@@ -1611,32 +1806,32 @@
 
         for (const cfg of configs) {
           const room = cfg.mod.joinRoom({ appId: cfg.appId, identity: 'none' }, roomId);
-          const [sendSync] = room.makeAction('sync');
-          const [, onHello] = room.makeAction('hello');
-          const [sendAck] = room.makeAction('ack');
-          const [, onPing] = room.makeAction('ping');
-          const [sendPong] = room.makeAction('pong');
-          const [, onAct] = room.makeAction('act');
-          const [sendCard] = room.makeAction('card');
+          const syncAct = room.makeAction('sync');
+          const helloAct = room.makeAction('hello');
+          const ackAct = room.makeAction('ack');
+          const pingAct = room.makeAction('ping');
+          const pongAct = room.makeAction('pong');
+          const actAct = room.makeAction('act');
+          const cardAct = room.makeAction('card');
 
           const chObj = {
             name: cfg.name,
             room,
-            sendSync,
-            sendAck,
-            sendPong,
-            sendCard,
+            syncAct,
+            ackAct,
+            pongAct,
+            cardAct,
             peers: new Set()
           };
           channels.push(chObj);
 
-          room.onPeerJoin((peerId) => {
+          room.onPeerJoin(({ peerId }) => {
             chObj.peers.add(peerId);
-            sendSync({ version: stateVersion, state: getPublicState() }, { target: peerId }).catch(() => {});
+            syncAct.send({ version: stateVersion, state: getPublicState() }, { target: peerId }).catch(() => {});
             updateDeviceCountUI();
           });
 
-          room.onPeerLeave((peerId) => {
+          room.onPeerLeave(({ peerId }) => {
             chObj.peers.delete(peerId);
             const pid = peerToParticipant.get(peerId);
             peerToParticipant.delete(peerId);
@@ -1654,7 +1849,7 @@
             updateDeviceCountUI();
           });
 
-          onHello((data, peerId) => {
+          helloAct.onMessage((data, { peerId }) => {
             if (!data || !data.participantId) return;
             const pid = String(data.participantId);
             peerToParticipant.set(peerId, pid);
@@ -1677,14 +1872,13 @@
               pl.online = true;
               if (cleanName && data.name) pl.name = cleanName;
             }
-            sendSync({ version: stateVersion, state: getPublicState() }, { target: peerId }).catch(() => {});
             if (gameState.phase !== 'lobby' && secretAssignments[pid]) {
               sendCardToPeer(chObj, peerId, pid);
             }
             broadcastSync();
           });
 
-          onPing((data, peerId) => {
+          pingAct.onMessage((data, { peerId }) => {
             if (!data) return;
             if (data.participantId) {
               peerToParticipant.set(peerId, String(data.participantId));
@@ -1701,13 +1895,13 @@
                 sendCardToPeer(chObj, peerId, data.participantId);
               }
             }
-            sendPong(resp, { target: peerId }).catch(() => {});
+            pongAct.send(resp, { target: peerId }).catch(() => {});
           });
 
-          onAct((data, peerId) => {
+          actAct.onMessage((data, { peerId }) => {
             if (!data || !data.msgId || !data.participantId) return;
             // 立即回覆 ACK
-            sendAck({ msgId: data.msgId }, { target: peerId }).catch(() => {});
+            ackAct.send({ msgId: data.msgId }, { target: peerId }).catch(() => {});
             // 去重處理
             if (processedMsgIds.has(data.msgId)) return;
             processedMsgIds.add(data.msgId);
@@ -2504,6 +2698,123 @@
       document.getElementById('btn-open-bank').addEventListener('click', openBankModal);
       document.getElementById('btn-close-bank').addEventListener('click', () => document.getElementById('modal-bank').classList.add('hidden'));
 
+      // Gemini AI Key 記憶、教學彈窗與智慧出題
+      const GEMINI_KEY_STORAGE = 'spyshen_gemini_api_key';
+      const keyInput = document.getElementById('input-gemini-key');
+      try {
+        const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE);
+        if (savedKey) keyInput.value = savedKey;
+      } catch {}
+
+      keyInput.addEventListener('change', () => {
+        try {
+          const val = keyInput.value.trim();
+          if (val) localStorage.setItem(GEMINI_KEY_STORAGE, val);
+          else localStorage.removeItem(GEMINI_KEY_STORAGE);
+        } catch {}
+      });
+
+      document.getElementById('btn-toggle-key-vis').addEventListener('click', () => {
+        const isPwd = keyInput.type === 'password';
+        keyInput.type = isPwd ? 'text' : 'password';
+        document.getElementById('btn-toggle-key-vis').innerHTML = isPwd
+          ? '<i class="fa-solid fa-eye-slash"></i>'
+          : '<i class="fa-solid fa-eye"></i>';
+      });
+
+      const guideModal = document.getElementById('modal-gemini-guide');
+      document.getElementById('btn-open-gemini-guide').addEventListener('click', () => guideModal.classList.remove('hidden'));
+      document.getElementById('btn-close-gemini-guide').addEventListener('click', () => guideModal.classList.add('hidden'));
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) guideModal.classList.add('hidden');
+      });
+
+      async function requestGeminiPairs(apiKey, topic, count) {
+        const topicText = topic ? `指定主題為「${topic}」` : '主題請自由涵蓋生活、美食、校園、娛樂、科技等有趣領域';
+        const promptText = `你是一個「誰是臥底」派對遊戲的出題大師。請產出 ${count} 組適合臺灣玩家遊玩的繁體中文題組（${topicText}）。
+每組題目包含「平民詞彙」與「臥底詞彙」，兩者必須屬於同一個大類別、有高度關聯性但又存在明顯差異（例如：牛奶 vs 豆漿、牙刷 vs 牙線、水餃 vs 鍋貼），詞彙長度建議 2 到 6 個字，且不可重複。
+請嚴格以 JSON 陣列格式回傳，每個物件包含三個欄位：category（分類名稱，2~4字）、civilian（平民詞彙）、spy（臥底詞彙）。`;
+
+        const body = {
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.9
+          }
+        };
+
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let lastErr = '無法連線至 Gemini 服務';
+        for (const modelName of models) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+            const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+            return JSON.parse(cleaned);
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = errJson?.error?.message || `HTTP ${res.status}`;
+            if (res.status === 400 || res.status === 401 || res.status === 403) {
+              throw new Error(lastErr);
+            }
+          }
+        }
+        throw new Error(lastErr);
+      }
+
+      const aiBtn = document.getElementById('btn-ai-generate');
+      aiBtn.addEventListener('click', async () => {
+        const apiKey = keyInput.value.trim();
+        if (!apiKey) {
+          showToast('請先輸入 Gemini API Key（可點右上「如何取得 Key」查看教學）', 'error', 4000);
+          return;
+        }
+        try {
+          localStorage.setItem(GEMINI_KEY_STORAGE, apiKey);
+        } catch {}
+
+        const topic = document.getElementById('input-ai-topic').value.trim();
+        const count = Number(document.getElementById('select-ai-count').value) || 5;
+        const prevHtml = aiBtn.innerHTML;
+        aiBtn.disabled = true;
+        aiBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> AI 正在構思題組...';
+
+        try {
+          const pairs = await requestGeminiPairs(apiKey, topic, count);
+          if (!Array.isArray(pairs)) throw new Error('回傳格式不是陣列');
+          const validPairs = pairs
+            .filter(p => p && p.civilian && p.spy && String(p.civilian).trim() !== String(p.spy).trim())
+            .map(p => ({
+              category: String(p.category || 'AI 出題').trim().slice(0, 8),
+              civilian: String(p.civilian).trim().slice(0, 20),
+              spy: String(p.spy).trim().slice(0, 20)
+            }));
+
+          if (validPairs.length === 0) {
+            throw new Error('未能取得有效題組，請換個主題再試一次');
+          }
+
+          wordBank = [...validPairs, ...wordBank];
+          populateWordSelect();
+          document.getElementById('select-word-pair').value = '0';
+          document.getElementById('input-civilian-word').value = validPairs[0].civilian;
+          document.getElementById('input-spy-word').value = validPairs[0].spy;
+          saveHostStorage();
+          showToast(`成功生成 ${validPairs.length} 組題目並已套用第一組！`, 'success', 3800);
+        } catch (err) {
+          showToast(`AI 出題失敗：${err.message || '請檢查金鑰與網路'}`, 'error', 4500);
+        } finally {
+          aiBtn.disabled = false;
+          aiBtn.innerHTML = prevHtml;
+        }
+      });
+
       await setupHostChannels();
     }
 
@@ -2584,26 +2895,32 @@
         }
 
         const room = mod.joinRoom({ appId, identity: 'none' }, targetRoomId);
-        const [, onSync] = room.makeAction('sync');
-        const [sendHello] = room.makeAction('hello');
-        const [, onAck] = room.makeAction('ack');
-        const [sendPing] = room.makeAction('ping');
-        const [, onPong] = room.makeAction('pong');
-        const [sendAct] = room.makeAction('act');
-        const [, onCard] = room.makeAction('card');
+        const syncAct = room.makeAction('sync');
+        const helloAct = room.makeAction('hello');
+        const ackAct = room.makeAction('ack');
+        const pingAct = room.makeAction('ping');
+        const pongAct = room.makeAction('pong');
+        const actAct = room.makeAction('act');
+        const cardAct = room.makeAction('card');
 
-        const chObj = { type, room, sendHello, sendPing, sendAct };
+        const chObj = {
+          type,
+          room,
+          sendHello: (d) => helloAct.send(d),
+          sendPing: (d) => pingAct.send(d),
+          sendAct: (d) => actAct.send(d)
+        };
         connChannels.push(chObj);
 
         room.onPeerJoin(() => {
-          sendHello({
+          helloAct.send({
             participantId,
             name: playerName,
             clientVersion
           }).catch(() => {});
         });
 
-        onSync(async (data) => {
+        syncAct.onMessage(async (data) => {
           if (!data || !data.state) return;
           // 率先收到 state_sync 即鎖定為主通道並離開另一條
           if (!activeChannel) {
@@ -2624,7 +2941,7 @@
           }
         });
 
-        onCard((data) => {
+        cardAct.onMessage((data) => {
           if (!data) return;
           if (!myCard || myCard.roundId !== data.roundId) {
             isCardRevealed = false;
@@ -2633,7 +2950,7 @@
           renderPlayerStage();
         });
 
-        onAck((data) => {
+        ackAct.onMessage((data) => {
           if (!data || !data.msgId) return;
           const pending = pendingAckMap.get(data.msgId);
           if (pending) {
@@ -2642,7 +2959,7 @@
           }
         });
 
-        onPong((data) => {
+        pongAct.onMessage((data) => {
           if (!data) return;
           setConnUI('online', '已連線至本臺大屏', false);
           if (data.state && data.version > clientVersion) {
@@ -2654,7 +2971,7 @@
 
         // 立即發送一次 hello
         try {
-          sendHello({ participantId, name: playerName, clientVersion }).catch(() => {});
+          helloAct.send({ participantId, name: playerName, clientVersion }).catch(() => {});
         } catch {}
       }
 
@@ -2754,10 +3071,11 @@
         }
 
         if (me && !me.alive && phase !== 'ended') {
+          const isOut = Boolean(me.outRound);
           card.innerHTML = `<div style="text-align:center; padding:18px 8px;">
-            <i class="fa-solid fa-ghost" style="font-size:2.4rem; color:var(--accent-rose); margin-bottom:10px;"></i>
-            <h2 style="font-size:1.2rem; margin-bottom:6px;">您已在本輪出局</h2>
-            <p style="color:var(--text-muted); font-size:0.9rem;">目前進入觀戰模式，請靜候本局結束揭曉真相！</p>
+            <i class="fa-solid ${isOut ? 'fa-ghost' : 'fa-eye'}" style="font-size:2.4rem; color:${isOut ? 'var(--accent-rose)' : 'var(--accent-cyan)'}; margin-bottom:10px;"></i>
+            <h2 style="font-size:1.2rem; margin-bottom:6px;">${isOut ? '您已在本輪出局' : '本輪進行中（觀戰模式）'}</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem;">請靜候本局結束揭曉真相，下一局開局時即可參與！</p>
           </div>`;
           return;
         }
